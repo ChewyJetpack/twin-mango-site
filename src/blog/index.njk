@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+title: Blog
+pagination:
+  data: collections.posts
+  size: 9
+  alias: posts
+permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<header class="page-hero"><div class="wrap"><h1>Blog</h1><p class="lede">News, stories and workshops from the farm.</p></div></header>
+<section class="wrap">
+  <div class="grid-3">
+    {% for post in posts %}{% include "post-card.njk" %}{% else %}<p>No posts yet.</p>{% endfor %}
+  </div>
+  {% if pagination.pages.length > 1 %}
+  <nav class="pager" aria-label="Blog pages">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">← Newer</a>{% endif %}
+    {% if pagination.href.next %}<a href="{{ pagination.href.next }}">Older →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

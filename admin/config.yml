@@ -1,0 +1,123 @@
+# Decap CMS settings for the Twin Mango site.
+# Login and saving go through Decap Turbo (decapcms.org/turbo).
+
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_YOUR_TURBO_SITE_ID   # from the Turbo dashboard, site Overview tab
+  branch: main
+
+# When you run `npm run cms` and `npm start` on your own computer, the CMS at
+# http://localhost:8080/admin/ edits your local files with no login.
+local_backend: true
+
+# Netlify's free plan allows about 20 production deploys a month (15 of 300
+# credits each), and every CMS save is a commit that triggers one. The line
+# below makes saves go to draft branches instead, and only "Publish" deploys.
+# Not yet tested with Decap Turbo, so it is off. Remove the # to try it.
+# publish_mode: editorial_workflow
+
+site_url: https://twin-mango.netlify.app
+display_url: https://twin-mango.netlify.app
+logo_url: ""
+
+# Uploaded images are committed to the repo here.
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: News, stories and workshop write-ups. Newest posts show first.
+    folder: src/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "blog/{{slug}}"
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('YYYY-MM-DD')}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Publish date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: Author, name: author, widget: string, required: false, default: Twin Mango }
+      - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Short summary, name: summary, widget: text, required: false, hint: "One or two sentences shown on blog cards and in search results." }
+      - { label: Tags, name: tags, widget: list, required: false, hint: "Separate tags with commas." }
+      - { label: Draft (hide from the live site), name: draft, widget: boolean, default: false, required: false }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: Any number of standalone pages, such as About or Accommodation. Turn on "Show in menu" to add a page to the top menu.
+    folder: src/pages
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    preview_path: "{{slug}}"
+    summary: "{{title}}{{show_in_menu | ternary(' · in menu', '')}}"
+    fields:
+      - { label: Title, name: title, widget: string, hint: "The page address comes from the title when you first save it, for example 'Our Garden' becomes /our-garden/." }
+      - { label: Short summary, name: summary, widget: string, required: false, hint: "Shown under the title and in search results." }
+      - { label: Header image, name: image, widget: image, required: false }
+      - { label: Show in menu, name: show_in_menu, widget: boolean, default: true, required: false }
+      - { label: Menu label (optional), name: menu_title, widget: string, required: false, hint: "A shorter name for the menu. Leave empty to use the title." }
+      - { label: Menu order, name: menu_order, widget: number, value_type: int, default: 10, required: false, hint: "Lower numbers come first." }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: contact
+        label: Contact info and social links
+        file: src/_data/site.json
+        fields:
+          - { label: Site name, name: title, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Site description (for search engines), name: description, widget: text }
+          - { label: Site address (URL), name: url, widget: string, hint: "For example https://twin-mango.netlify.app, with no slash at the end." }
+          - label: Contact info
+            name: contact
+            widget: object
+            fields:
+              - { label: Email, name: email, widget: string, required: false }
+              - { label: Phone, name: phone, widget: string, required: false }
+              - { label: WhatsApp number, name: whatsapp, widget: string, required: false, hint: "With country code, for example +91 98765 43210." }
+              - { label: Address, name: address, widget: text, required: false }
+              - { label: Map link, name: map_url, widget: string, required: false, hint: "Paste a Google Maps share link." }
+              - { label: Note under contact details, name: hours, widget: string, required: false }
+          - label: Social links
+            name: social
+            widget: object
+            hint: "Full links. Leave empty to hide."
+            fields:
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+          - { label: Show contact form, name: show_contact_form, widget: boolean, default: true }
+
+      - name: home
+        label: Home page
+        file: src/_data/home.json
+        fields:
+          - { label: Big title, name: hero_title, widget: string }
+          - { label: Subtitle, name: hero_subtitle, widget: text }
+          - { label: Background image, name: hero_image, widget: image }
+          - { label: Button text, name: hero_button_text, widget: string, required: false }
+          - { label: Button link, name: hero_button_link, widget: string, required: false, default: /contact/ }
+          - { label: Intro heading, name: intro_heading, widget: string }
+          - { label: Intro text, name: intro, widget: text }
+          - label: Highlights
+            name: highlights
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+          - { label: Show latest blog posts, name: show_latest_posts, widget: boolean, default: true }

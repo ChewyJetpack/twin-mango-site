@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and title != site.title %}{{ title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ summary or site.description }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ summary or site.description }}">
+  {% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }} blog">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🥭</span> {{ site.title }}</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Main">
+        <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a>
+        {% for p in collections.navPages %}
+        <a href="{{ p.url }}" {% if page.url == p.url %}aria-current="page"{% endif %}>{{ p.data.menu_title or p.data.title }}</a>
+        {% endfor %}
+        <a href="/blog/" {% if "/blog/" in page.url %}aria-current="page"{% endif %}>Blog</a>
+        <a class="menu-cta" href="/contact/" {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">{{ site.title }}</p>
+        <p>{{ site.tagline }}</p>
+      </div>
+      <div>
+        <p class="footer-head">Contact</p>
+        {% if site.contact.email %}<p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>{% endif %}
+        {% if site.contact.phone %}<p><a href="{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a></p>{% endif %}
+        {% if site.contact.address %}<p>{{ site.contact.address }}</p>{% endif %}
+      </div>
+      <div>
+        <p class="footer-head">Follow</p>
+        {% if site.social.instagram %}<p><a href="{{ site.social.instagram }}">Instagram</a></p>{% endif %}
+        {% if site.social.facebook %}<p><a href="{{ site.social.facebook }}">Facebook</a></p>{% endif %}
+        {% if site.social.youtube %}<p><a href="{{ site.social.youtube }}">YouTube</a></p>{% endif %}
+        <p><a href="/feed.xml">Blog feed</a></p>
+      </div>
+    </div>
+    <p class="wrap copyright">© {{ "" | year }} {{ site.title }}</p>
+  </footer>
+  <script>
+    const b = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+    b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  </script>
+</body>
+</html>

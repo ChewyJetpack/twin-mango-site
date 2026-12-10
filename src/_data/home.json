@@ -1,0 +1,15 @@
+{
+  "hero_title": "Twin Mango",
+  "hero_subtitle": "A farmstay and permaculture centre in the Himalayan foothills of Gorubathan, Kalimpong.",
+  "hero_image": "https://static.wixstatic.com/media/282151_408bd994f3ff4cbfb76883c923c36b50~mv2.jpg",
+  "hero_button_text": "Get in touch",
+  "hero_button_link": "/contact/",
+  "intro_heading": "Slow down, get your hands in the earth",
+  "intro": "Twin Mango is a small family farmstay surrounded by forest, rivers and tea country. Guests come to rest, to learn natural building and permaculture, and to share daily life with the village: music, festivals, food from the garden and long walks to waterfalls.",
+  "highlights": [
+    { "title": "Stay", "text": "Simple traditional rooms on the farm, or camp under the trees with your own tent or one we set up for you.", "image": "https://static.wixstatic.com/media/282151_de7110dac7684ebcbffc53d25a69b0de~mv2.jpeg" },
+    { "title": "Learn", "text": "Earthbag, bamboo and wattle-and-daub building, taught on real projects. No experience needed.", "image": "https://static.wixstatic.com/media/282151_34d3c7537b4b494fa400bf9708c77ab9~mv2.jpg" },
+    { "title": "Explore", "text": "Treks to lakes, waterfalls and old forts, wild honey harvesting, puja ceremonies and full moon feasts.", "image": "https://static.wixstatic.com/media/282151_f7a58e1aaa9447df9bfd61cb0ce10412~mv2.jpeg" }
+  ],
+  "show_latest_posts": true
+}

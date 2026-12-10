@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: Twin Mango
+---
+<section class="hero" style="--hero: url('{{ home.hero_image }}')">
+  <div class="wrap hero-inner">
+    <h1>{{ home.hero_title }}</h1>
+    <p>{{ home.hero_subtitle }}</p>
+    {% if home.hero_button_text %}<a class="button" href="{{ home.hero_button_link }}">{{ home.hero_button_text }}</a>{% endif %}
+  </div>
+</section>
+<section class="wrap intro">
+  <h2>{{ home.intro_heading }}</h2>
+  <p>{{ home.intro }}</p>
+</section>
+{% if home.highlights.length %}
+<section class="wrap grid-3">
+  {% for h in home.highlights %}
+  <div class="card">
+    {% if h.image %}<img src="{{ h.image }}" alt="" loading="lazy">{% endif %}
+    <div class="card-body"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+{% if home.show_latest_posts and collections.posts.length %}
+<section class="band">
+  <div class="wrap">
+    <div class="section-head"><h2>From the blog</h2><a href="/blog/">All posts →</a></div>
+    <div class="grid-3">
+      {% for post in collections.posts.slice(0, 3) %}{% include "post-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

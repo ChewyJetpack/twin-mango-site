@@ -1,0 +1,20 @@
+{
+  "title": "Twin Mango",
+  "tagline": "Farmstay, retreat and permaculture centre in the Himalayan foothills",
+  "description": "Twin Mango is a farmstay and permaculture centre in Gorubathan, Kalimpong, in north-east India. Stay with us, learn natural building, and slow down in the foothills.",
+  "url": "https://twin-mango.netlify.app",
+  "contact": {
+    "email": "hello@example.com",
+    "phone": "+91 00000 00000",
+    "whatsapp": "+91 00000 00000",
+    "address": "Twin Mango, Gorubathan, Kalimpong district, West Bengal, India",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Gorubathan%2C+Kalimpong",
+    "hours": "We reply to messages within two days."
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "show_contact_form": true
+}

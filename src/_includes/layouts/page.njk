@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<header class="page-hero{% if image %} has-image{% endif %}" {% if image %}style="--hero: url('{{ image }}')"{% endif %}>
+  <div class="wrap">
+    <h1>{{ title }}</h1>
+    {% if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+  </div>
+</header>
+<article class="wrap prose">
+  {{ content | safe }}
+</article>

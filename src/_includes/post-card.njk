@@ -1,0 +1,8 @@
+<article class="card">
+  {% if post.data.image %}<a href="{{ post.url }}" tabindex="-1"><img src="{{ post.data.image }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="card-body">
+    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+    <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+    <p>{{ post.data.summary or (post.content | excerpt) }}</p>
+  </div>
+</article>
