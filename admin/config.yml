@@ -3,7 +3,7 @@
 
 backend:
   name: turbo-github
-  turbo_site_id: REPLACE_WITH_YOUR_TURBO_SITE_ID   # from the Turbo dashboard, site Overview tab
+  turbo_site_id: 3204b67c-8e1c-48fb-b004-402d6f128a8d   # from the Turbo dashboard, site Overview tab
   branch: main
 
 # When you run `npm run cms` and `npm start` on your own computer, the CMS at
