@@ -26,8 +26,8 @@ public_folder: /images/uploads
 
 collections:
   - name: posts
-    label: Blog posts
-    label_singular: Blog post
+    label: Journal posts
+    label_singular: Journal post
     description: News, stories and workshop write-ups. Newest posts show first.
     folder: src/posts
     extension: md
@@ -43,6 +43,7 @@ collections:
       - { label: Publish date, name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
       - { label: Author, name: author, widget: string, required: false, default: Twin Mango }
       - { label: Cover image, name: image, widget: image, required: false }
+      - { label: Cover image description (alt text), name: image_alt, widget: string, required: false, hint: "Describe the photo for people using screen readers." }
       - { label: Short summary, name: summary, widget: text, required: false, hint: "One or two sentences shown on blog cards and in search results." }
       - { label: Tags, name: tags, widget: list, required: false, hint: "Separate tags with commas." }
       - { label: Draft (hide from the live site), name: draft, widget: boolean, default: false, required: false }
@@ -100,24 +101,119 @@ collections:
               - { label: Facebook, name: facebook, widget: string, required: false }
               - { label: YouTube, name: youtube, widget: string, required: false }
           - { label: Show contact form, name: show_contact_form, widget: boolean, default: true }
+          - { label: Logo, name: logo, widget: image, required: false }
+          - label: Call to action band
+            name: cta
+            widget: object
+            hint: "The photo band shown above the footer on most pages. Leave the title empty to hide it."
+            fields:
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Button text, name: button_text, widget: string, required: false }
+              - { label: Button link, name: button_link, widget: string, required: false, default: /contact/ }
+              - { label: Background photo, name: image, widget: image, required: false }
 
       - name: home
         label: Home page
         file: src/_data/home.json
         fields:
           - { label: Big title, name: hero_title, widget: string }
-          - { label: Subtitle, name: hero_subtitle, widget: text }
-          - { label: Background image, name: hero_image, widget: image }
+          - { label: Summary (bold), name: hero_summary, widget: text, required: false }
+          - { label: Intro text, name: hero_text, widget: text, required: false }
+          - { label: Facts line, name: hero_facts, widget: string, required: false, hint: "Short facts separated by |, for example: Gorubathan, Kalimpong | Open all year" }
           - { label: Button text, name: hero_button_text, widget: string, required: false }
           - { label: Button link, name: hero_button_link, widget: string, required: false, default: /contact/ }
-          - { label: Intro heading, name: intro_heading, widget: string }
-          - { label: Intro text, name: intro, widget: text }
-          - label: Highlights
-            name: highlights
+          - { label: Main photo, name: hero_image, widget: image }
+          - { label: Main photo description (alt text), name: hero_image_alt, widget: string, required: false }
+
+          - { label: Welcome heading, name: intro_heading, widget: string }
+          - { label: Welcome text, name: intro_text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { label: Welcome button text, name: intro_button_text, widget: string, required: false }
+          - { label: Welcome button link, name: intro_button_link, widget: string, required: false }
+          - label: Photo strip
+            name: photo_strip
             widget: list
-            summary: "{{fields.title}}"
+            required: false
+            hint: "Three photos look best."
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Description (alt text), name: alt, widget: string, required: false }
+
+          - label: "Where you'll stay"
+            name: stay
+            widget: object
+            collapsed: true
             fields:
               - { label: Title, name: title, widget: string }
-              - { label: Text, name: text, widget: text }
-              - { label: Image, name: image, widget: image, required: false }
-          - { label: Show latest blog posts, name: show_latest_posts, widget: boolean, default: true }
+              - { label: Lead (bold), name: lead, widget: text, required: false }
+              - { label: Text, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Link text, name: link_text, widget: string, required: false }
+              - { label: Link, name: link, widget: string, required: false }
+              - { label: Background photo, name: background, widget: image, required: false }
+              - label: Photos
+                name: images
+                widget: list
+                summary: "{{fields.alt}}"
+                hint: "Two photos look best."
+                fields:
+                  - { label: Photo, name: image, widget: image }
+                  - { label: Description (alt text), name: alt, widget: string, required: false }
+
+          - label: Getting here card
+            name: getting_here
+            widget: object
+            collapsed: true
+            hint: "Also shown at the bottom of the Contact page."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+              - { label: Link text, name: link_text, widget: string, required: false }
+              - { label: Link, name: link, widget: string, required: false }
+
+          - label: Workshops section
+            name: workshops
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
+              - { label: Button text, name: link_text, widget: string, required: false }
+              - { label: Button link, name: link, widget: string, required: false }
+              - { label: Photo, name: image, widget: image }
+              - { label: Photo description (alt text), name: alt, widget: string, required: false }
+
+          - label: Activities and experiences
+            name: experiences
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Intro, name: intro, widget: text, required: false }
+              - label: Cards
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Photo, name: image, widget: image, required: false }
+                  - { label: Photo description (alt text), name: alt, widget: string, required: false }
+
+          - label: Hosts
+            name: hosts
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string, default: Your host }
+              - label: People
+                name: people
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Name, name: name, widget: string }
+                  - { label: Role, name: role, widget: string, required: false }
+                  - { label: Photo, name: photo, widget: image, required: false }
+                  - { label: Bio, name: bio, widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+
+          - { label: Show latest journal posts, name: show_latest_posts, widget: boolean, default: true }

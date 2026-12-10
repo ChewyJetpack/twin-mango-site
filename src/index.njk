@@ -2,32 +2,122 @@
 layout: layouts/base.njk
 title: Twin Mango
 ---
-<section class="hero" style="--hero: url('{{ home.hero_image }}')">
-  <div class="wrap hero-inner">
-    <h1>{{ home.hero_title }}</h1>
-    <p>{{ home.hero_subtitle }}</p>
-    {% if home.hero_button_text %}<a class="button" href="{{ home.hero_button_link }}">{{ home.hero_button_text }}</a>{% endif %}
+{% set h = home %}
+<section class="hero-split">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="display">{{ h.hero_title }}</h1>
+      {% if h.hero_facts %}<p class="facts">{{ h.hero_facts }}</p>{% endif %}
+    </div>
+    <div class="hero-side">
+      {% if h.hero_summary %}<p class="strong">{{ h.hero_summary }}</p>{% endif %}
+      {% if h.hero_text %}<p>{{ h.hero_text }}</p>{% endif %}
+      {% if h.hero_button_text %}<a class="button" href="{{ h.hero_button_link }}">{{ h.hero_button_text }}</a>{% endif %}
+    </div>
   </div>
 </section>
-<section class="wrap intro">
-  <h2>{{ home.intro_heading }}</h2>
-  <p>{{ home.intro }}</p>
-</section>
-{% if home.highlights.length %}
-<section class="wrap grid-3">
-  {% for h in home.highlights %}
-  <div class="card">
-    {% if h.image %}<img src="{{ h.image }}" alt="" loading="lazy">{% endif %}
-    <div class="card-body"><h3>{{ h.title }}</h3><p>{{ h.text }}</p></div>
+{% if h.hero_image %}
+<figure class="hero-photo"><img src="{{ h.hero_image | img(2400) }}" alt="{{ h.hero_image_alt }}" fetchpriority="high"></figure>
+{% endif %}
+
+<section class="section intro reveal">
+  <div class="wrap narrow center">
+    <h2 class="section-title">{{ h.intro_heading }}</h2>
+    <div class="prose-lg">{{ h.intro_text | md | safe }}</div>
+    {% if h.intro_button_text %}<a class="button" href="{{ h.intro_button_link }}">{{ h.intro_button_text }}</a>{% endif %}
   </div>
-  {% endfor %}
+</section>
+
+{% if h.photo_strip.length %}
+<section class="strip">
+  {% for p in h.photo_strip %}<img src="{{ p.image | img(1200) }}" alt="{{ p.alt }}" loading="lazy">{% endfor %}
 </section>
 {% endif %}
-{% if home.show_latest_posts and collections.posts.length %}
-<section class="band">
+
+{% if h.stay %}
+<section class="stay photo-band" style="--bg: url('{{ h.stay.background | img(2000) }}')">
+  <div class="wrap stay-grid">
+    <div class="stack-photos reveal">
+      {% for p in h.stay.images %}<img src="{{ p.image | img(1200) }}" alt="{{ p.alt }}" loading="lazy">{% endfor %}
+    </div>
+    <div class="stay-copy">
+      <div class="reveal">
+        <h2 class="section-title rule">{{ h.stay.title }}</h2>
+        {% if h.stay.lead %}<p class="strong">{{ h.stay.lead }}</p>{% endif %}
+        {{ h.stay.text | md | safe }}
+        {% if h.stay.link %}<p><a class="arrow-link" href="{{ h.stay.link }}">{{ h.stay.link_text }}</a></p>{% endif %}
+      </div>
+      {% if h.getting_here %}
+      <div class="slate-card reveal">
+        <h3 class="section-title">{{ h.getting_here.title }}</h3>
+        {{ h.getting_here.text | md | safe }}
+        <p class="card-links">
+          {% if h.getting_here.link %}<a class="arrow-link" href="{{ h.getting_here.link }}">{{ h.getting_here.link_text }}</a>{% endif %}
+          {% if site.contact.map_url %}<a class="arrow-link" href="{{ site.contact.map_url }}">Open in maps</a>{% endif %}
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if h.workshops %}
+<section class="split khaki">
+  <div class="split-copy reveal">
+    <h2 class="section-title rule">{{ h.workshops.title }}</h2>
+    {{ h.workshops.text | md | safe }}
+    {% if h.workshops.link %}<a class="button button-light" href="{{ h.workshops.link }}">{{ h.workshops.link_text }}</a>{% endif %}
+  </div>
+  <div class="split-photo"><img src="{{ h.workshops.image | img(1600) }}" alt="{{ h.workshops.alt }}" loading="lazy"></div>
+</section>
+{% endif %}
+
+{% if h.experiences and h.experiences.items.length %}
+<section class="section">
   <div class="wrap">
-    <div class="section-head"><h2>From the blog</h2><a href="/blog/">All posts →</a></div>
-    <div class="grid-3">
+    <div class="narrow center reveal">
+      <h2 class="section-title">{{ h.experiences.title }}</h2>
+      {% if h.experiences.intro %}<p class="lede">{{ h.experiences.intro }}</p>{% endif %}
+    </div>
+    <div class="tall-cards">
+      {% for e in h.experiences.items %}
+      <article class="tall-card reveal">
+        {% if e.image %}<img src="{{ e.image | img(1000) }}" alt="{{ e.alt }}" loading="lazy">{% endif %}
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if h.hosts and h.hosts.people.length %}
+<section class="section dark hosts">
+  <div class="wrap">
+    <h2 class="section-title center">{{ h.hosts.title }}</h2>
+    <div class="hosts-grid{% if h.hosts.people.length == 1 %} single{% endif %}">
+      {% for p in h.hosts.people %}
+      <article class="host reveal">
+        {% if p.photo %}<img src="{{ p.photo | img(600) }}" alt="{{ p.name }}" loading="lazy">{% endif %}
+        <div>
+          <p class="eyebrow">{{ p.name }}</p>
+          {% if p.role %}<p class="host-role">{{ p.role }}</p>{% endif %}
+          {{ p.bio | md | safe }}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if h.show_latest_posts and collections.posts.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 class="section-title">From the journal</h2><a class="arrow-link" href="/blog/">All stories</a></div>
+    <div class="post-grid">
       {% for post in collections.posts.slice(0, 3) %}{% include "post-card.njk" %}{% endfor %}
     </div>
   </div>

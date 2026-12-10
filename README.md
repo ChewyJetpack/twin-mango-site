@@ -7,7 +7,8 @@ What the editor can change, from `/admin/`:
 - **Blog posts**: any number, with cover image, summary, tags and a draft switch.
 - **Pages**: any number (About, Accommodation, a new workshop page...). Each page can be shown or hidden in the top menu, with its own menu order.
 - **Site settings > Contact info and social links**: email, phone, WhatsApp, address, map link, social links, and an on/off switch for the contact form.
-- **Site settings > Home page**: big title, background image, intro and the three highlight cards.
+- **Site settings > Home page**: every section of the home page (hero, photo strip, where you'll stay, getting here, workshops, activities, hosts).
+- **Site settings > Contact info**: also the logo and the "Plan your stay" photo band shown above the footer.
 
 The contact form uses Netlify Forms, so messages arrive in the Netlify dashboard (and by email if you turn that on).
 
@@ -88,4 +89,9 @@ With `npm run cms` running, the CMS edits your local files directly, with no log
 
 ## Starter content
 
-Text is adapted from the "A Return to Earth" workshop site. The starter images are linked from that Wix site and will break if it goes away. Upload your own photos through the CMS to replace them. The email, phone and WhatsApp numbers are placeholders.
+Text is adapted from the "A Return to Earth" workshop site. The photos are loaded from that Wix site (`static.wixstatic.com`), resized on the fly by Wix. They will break if the Wix site is deleted, so it's worth uploading the originals through the CMS at some point: each image field has an upload button, and uploads are stored in `src/images/uploads/`. The email, phone and WhatsApp numbers are placeholders.
+
+## Design
+
+- Colours and fonts are set at the top of `src/css/style.css`: blush `#fff1ea`, olive-brown ink `#463b27`, and moss, khaki, slate and deep-brown bands.
+- Headings use Archivo at its widest setting; body text uses Wix Madefor Text. Both come from Google Fonts.

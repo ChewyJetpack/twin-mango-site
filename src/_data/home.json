@@ -1,15 +1,68 @@
 {
-  "hero_title": "Twin Mango",
-  "hero_subtitle": "A farmstay and permaculture centre in the Himalayan foothills of Gorubathan, Kalimpong.",
-  "hero_image": "https://static.wixstatic.com/media/282151_408bd994f3ff4cbfb76883c923c36b50~mv2.jpg",
-  "hero_button_text": "Get in touch",
+  "hero_title": "Twin Mango: slow living in the Himalayan foothills",
+  "hero_summary": "A farmstay and permaculture centre in Gorubathan, Kalimpong, where the jungle meets the hills.",
+  "hero_text": "Stay in traditional rooms or camp under the trees, learn to build with earth and bamboo, and share daily life with the village: music, festivals, food from the garden and long walks to waterfalls.",
+  "hero_facts": "Gorubathan, Kalimpong | Stays, workshops and retreats | Open all year",
+  "hero_button_text": "Plan your stay",
   "hero_button_link": "/contact/",
-  "intro_heading": "Slow down, get your hands in the earth",
-  "intro": "Twin Mango is a small family farmstay surrounded by forest, rivers and tea country. Guests come to rest, to learn natural building and permaculture, and to share daily life with the village: music, festivals, food from the garden and long walks to waterfalls.",
-  "highlights": [
-    { "title": "Stay", "text": "Simple traditional rooms on the farm, or camp under the trees with your own tent or one we set up for you.", "image": "https://static.wixstatic.com/media/282151_de7110dac7684ebcbffc53d25a69b0de~mv2.jpeg" },
-    { "title": "Learn", "text": "Earthbag, bamboo and wattle-and-daub building, taught on real projects. No experience needed.", "image": "https://static.wixstatic.com/media/282151_34d3c7537b4b494fa400bf9708c77ab9~mv2.jpg" },
-    { "title": "Explore", "text": "Treks to lakes, waterfalls and old forts, wild honey harvesting, puja ceremonies and full moon feasts.", "image": "https://static.wixstatic.com/media/282151_f7a58e1aaa9447df9bfd61cb0ce10412~mv2.jpeg" }
+  "hero_image": "https://static.wixstatic.com/media/282151_408bd994f3ff4cbfb76883c923c36b50~mv2.jpg",
+  "hero_image_alt": "Guests building with bamboo in the jungle at Twin Mango",
+
+  "intro_heading": "Experience the beauty of the Himalayan jungle",
+  "intro_text": "Twin Mango is a small family farmstay and permaculture centre in north-east India. Guests come to rest, to learn natural building, and to discover the culture of the hills.\n\nWake to birdsong, harvest wild honey, walk to waterfalls and old forts, and end the day around the fire with music and home-cooked food.",
+  "intro_button_text": "Get in touch",
+  "intro_button_link": "/contact/",
+  "photo_strip": [
+    { "image": "https://static.wixstatic.com/media/282151_de7110dac7684ebcbffc53d25a69b0de~mv2.jpeg", "alt": "Veranda with cane chairs overlooking the jungle" },
+    { "image": "https://static.wixstatic.com/media/282151_34d3c7537b4b494fa400bf9708c77ab9~mv2.jpg", "alt": "Guests gathered around a fire at night" },
+    { "image": "https://static.wixstatic.com/media/282151_f7a58e1aaa9447df9bfd61cb0ce10412~mv2.jpeg", "alt": "Huts on a green hillside" }
   ],
+
+  "stay": {
+    "title": "Where you'll stay",
+    "lead": "Twin Mango is a sustainable farmstay and permaculture centre in the hills of Kalimpong, hosting workshops, backpackers and travellers all year.",
+    "text": "Stay in comfortable, traditional rooms and wake to the sounds of the jungle outside your window.\n\nOr sleep under the stars in one of the most beautiful campsites you'll find. Bring your own tent, or ask us to put one up for you.",
+    "link_text": "More about accommodation",
+    "link": "/accommodation/",
+    "background": "https://static.wixstatic.com/media/282151_1f27e2f8ab4c4f238448fb53021421a6~mv2.jpeg",
+    "images": [
+      { "image": "https://static.wixstatic.com/media/282151_a1fc7a11ebf9407eaefa004d9c7cf88e~mv2.jpeg", "alt": "Twin room with wooden beds and jungle views" },
+      { "image": "https://static.wixstatic.com/media/282151_4e1532a499ff4b30ab9e5109a2b2694b~mv2.jpg", "alt": "Tent pitched among palm trees" }
+    ]
+  },
+
+  "getting_here": {
+    "title": "Getting here",
+    "text": "The nearest airport is **Bagdogra** and the nearest major railway station is **New Jalpaiguri Junction**. Gorubathan is about 2 to 2.5 hours by road from either.\n\nWe can collect you from Gorubathan, and arrange private transport from Kalimpong, the border, Bagdogra or New Jalpaiguri for an extra fee.",
+    "link_text": "Travel details",
+    "link": "/getting-here/"
+  },
+
+  "workshops": {
+    "title": "Learn to build with earth and bamboo",
+    "text": "Join a natural building programme and help raise a home from scratch, taught by experienced builders. No experience needed.\n\n- Earthbag building\n- Bamboo working\n- Wattle-and-daub\n- Sustainable design principles",
+    "link_text": "Workshops and programmes",
+    "link": "/workshops/",
+    "image": "https://static.wixstatic.com/media/282151_0b60c5084f084e319a670b6eb8a7b722~mv2.jpg",
+    "alt": "A thatched earth hut glowing in evening light"
+  },
+
+  "experiences": {
+    "title": "Activities and experiences",
+    "intro": "Between workshops, or simply on a slow stay, choose from experiences that bring you closer to the land and the people of the hills.",
+    "items": [
+      { "title": "Reconnect with nature", "text": "Treks to lakes, waterfalls and ancient forts, and wild honey harvesting in the forest.", "image": "https://static.wixstatic.com/media/282151_1f27e2f8ab4c4f238448fb53021421a6~mv2.jpeg", "alt": "A river tumbling over boulders in the jungle" },
+      { "title": "Unwind and relax", "text": "Morning yoga and meditation, sand mandalas, and evening film nights under the stars.", "image": "https://static.wixstatic.com/media/282151_cab1300aa6d24001b88d6177ba096c25~mv2.jpg", "alt": "Yoga on the grass at sunset" },
+      { "title": "Immerse yourself in local culture", "text": "Nepali music and folklore, full moon feasts, puja ceremonies, forest homestays and village visits.", "image": "https://static.wixstatic.com/media/282151_18525ebc969e4dc199ff931e1cdfc932~mv2.jpg", "alt": "Traditional food being prepared" }
+    ]
+  },
+
+  "hosts": {
+    "title": "Your host",
+    "people": [
+      { "name": "Sidhartha Blone", "role": "Barefoot architect and permaculture educator", "photo": "https://static.wixstatic.com/media/282151_d444f5f719dc48be95b4ee5828af71e5~mv2.jpeg", "bio": "Sidhartha's journey has taken him across villages and landscapes in India and South East Asia, learning from people and the land itself. Now rooted in Gorubathan, he lives close to the soil: practising, teaching and experimenting with regenerative ways of living, while inviting others to join in reimagining a simple, connected life." }
+    ]
+  },
+
   "show_latest_posts": true
 }

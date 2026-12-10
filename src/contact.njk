@@ -1,26 +1,36 @@
 ---
 layout: layouts/base.njk
 title: Contact
-summary: Get in touch to book a stay or ask about workshops.
+summary: Write to us to plan a stay or ask about workshops.
 permalink: /contact/
+hide_cta: true
 ---
-<header class="page-hero"><div class="wrap"><h1>Contact us</h1><p class="lede">{{ summary }}</p></div></header>
+<header class="page-head"><div class="wrap"><h1 class="display">Get in touch</h1><p class="lede">{{ summary }}</p></div></header>
 <section class="wrap contact-grid">
   <div class="contact-info">
-    {% if site.contact.email %}<p><strong>Email</strong><br><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>{% endif %}
-    {% if site.contact.phone %}<p><strong>Phone</strong><br><a href="{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a></p>{% endif %}
-    {% if site.contact.whatsapp %}<p><strong>WhatsApp</strong><br><a href="{{ site.contact.whatsapp | waHref }}">{{ site.contact.whatsapp }}</a></p>{% endif %}
-    {% if site.contact.address %}<p><strong>Address</strong><br>{{ site.contact.address }}{% if site.contact.map_url %}<br><a href="{{ site.contact.map_url }}">Open in maps</a>{% endif %}</p>{% endif %}
-    {% if site.contact.hours %}<p class="meta">{{ site.contact.hours }}</p>{% endif %}
+    {% if site.contact.email %}<div><p class="eyebrow">Email</p><p class="big"><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p></div>{% endif %}
+    {% if site.contact.phone %}<div><p class="eyebrow">Phone</p><p class="big"><a href="{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a></p></div>{% endif %}
+    {% if site.contact.whatsapp %}<div><p class="eyebrow">WhatsApp</p><p class="big"><a href="{{ site.contact.whatsapp | waHref }}">{{ site.contact.whatsapp }}</a></p></div>{% endif %}
+    {% if site.contact.address %}<div><p class="eyebrow">Address</p><p>{{ site.contact.address }}</p>{% if site.contact.map_url %}<p><a class="arrow-link" href="{{ site.contact.map_url }}">Open in maps</a></p>{% endif %}</div>{% endif %}
+    {% if site.contact.hours %}<p class="muted">{{ site.contact.hours }}</p>{% endif %}
   </div>
   {% if site.show_contact_form %}
   <form class="contact-form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="contact">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
-    <label>Name <input name="name" required></label>
-    <label>Email <input type="email" name="email" required></label>
-    <label>Message <textarea name="message" rows="6" required></textarea></label>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>When would you like to visit? <span class="muted">(optional)</span><input name="dates"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
     <button class="button" type="submit">Send message</button>
   </form>
   {% endif %}
 </section>
+{% if home.getting_here %}
+<section class="slate-band">
+  <div class="wrap narrow">
+    <h2 class="section-title">{{ home.getting_here.title }}</h2>
+    {{ home.getting_here.text | md | safe }}
+  </div>
+</section>
+{% endif %}

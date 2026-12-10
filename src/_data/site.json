@@ -16,5 +16,13 @@
     "facebook": "",
     "youtube": ""
   },
-  "show_contact_form": true
+  "show_contact_form": true,
+  "logo": "/images/logo.png",
+  "cta": {
+    "title": "Plan your stay",
+    "text": "Tell us when you'd like to visit and what you're hoping for. We'll help you plan the rest.",
+    "button_text": "Contact us",
+    "button_link": "/contact/",
+    "image": "https://static.wixstatic.com/media/282151_f7a58e1aaa9447df9bfd61cb0ce10412~mv2.jpeg"
+  }
 }

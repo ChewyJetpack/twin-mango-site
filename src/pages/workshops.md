@@ -12,6 +12,8 @@ Our 18-day programme mixes natural building, cultural immersion and rest in the 
 
 **Last run:** 24 October to 10 November 2026.
 
+![A thatched earth hut glowing in evening light](https://static.wixstatic.com/media/282151_0b60c5084f084e319a670b6eb8a7b722~mv2.jpg/v1/fit/w_2000,h_2000,q_80/282151_0b60c5084f084e319a670b6eb8a7b722~mv2.jpg)
+
 ### What you learn
 
 - Earthbag building

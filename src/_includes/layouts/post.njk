@@ -1,11 +1,23 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="wrap prose post">
-  <p class="meta"><a href="/blog/">← All posts</a></p>
-  <h1>{{ title }}</h1>
-  <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if author %} · {{ author }}{% endif %}</p>
-  {% if image %}<img class="post-image" src="{{ image }}" alt="">{% endif %}
-  {{ content | safe }}
-  {% if tags and tags.length %}<p class="tags">{% for t in tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+<article class="post">
+  <header class="wrap narrow center post-head">
+    <p class="eyebrow"><a href="/blog/">Journal</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if author %} · {{ author }}{% endif %}</p>
+    <h1 class="display">{{ title }}</h1>
+    {% if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+  </header>
+  {% if image %}<figure class="post-cover"><img src="{{ image | img(2000) }}" alt="{{ image_alt or '' }}"></figure>{% endif %}
+  <div class="wrap prose">
+    {{ content | safe }}
+    {% if tags and tags.length %}<p class="tags">{% for t in tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+  </div>
+  {% set prev = collections.posts | getNextCollectionItem(page) %}
+  {% set next = collections.posts | getPreviousCollectionItem(page) %}
+  {% if prev or next %}
+  <nav class="wrap post-nav" aria-label="More stories">
+    {% if prev %}<a href="{{ prev.url }}"><span class="eyebrow">Older</span>{{ prev.data.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="right" href="{{ next.url }}"><span class="eyebrow">Newer</span>{{ next.data.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
 </article>

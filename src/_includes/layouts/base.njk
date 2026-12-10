@@ -7,10 +7,11 @@
   <meta name="description" content="{{ summary or site.description }}">
   <meta property="og:title" content="{{ title or site.title }}">
   <meta property="og:description" content="{{ summary or site.description }}">
-  {% if image %}<meta property="og:image" content="{{ image }}">{% endif %}
+  {% if image %}<meta property="og:image" content="{{ image | img(1200) }}">{% endif %}
+  <link rel="icon" href="{{ site.logo }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }} blog">
 </head>
@@ -18,15 +19,15 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">🥭</span> {{ site.title }}</a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <a class="brand" href="/">{% if site.logo %}<img src="{{ site.logo }}" alt="" width="44" height="44">{% endif %}<span>{{ site.title }}</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
       <nav id="menu" class="menu" aria-label="Main">
         <a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a>
         {% for p in collections.navPages %}
         <a href="{{ p.url }}" {% if page.url == p.url %}aria-current="page"{% endif %}>{{ p.data.menu_title or p.data.title }}</a>
         {% endfor %}
-        <a href="/blog/" {% if "/blog/" in page.url %}aria-current="page"{% endif %}>Blog</a>
-        <a class="menu-cta" href="/contact/" {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a>
+        <a href="/blog/" {% if "/blog/" in page.url %}aria-current="page"{% endif %}>Journal</a>
+        <a href="/contact/" {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a>
       </nav>
     </div>
   </header>
@@ -35,31 +36,55 @@
     {{ content | safe }}
   </main>
 
+  {% if not hide_cta and site.cta and site.cta.title %}
+  <section class="cta photo-band" style="--bg: url('{{ site.cta.image | img(2000) }}')">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>{{ site.cta.title }}</h2>
+        {% if site.cta.text %}<p>{{ site.cta.text }}</p>{% endif %}
+      </div>
+      {% if site.cta.button_text %}<a class="button button-light" href="{{ site.cta.button_link }}">{{ site.cta.button_text }}</a>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+
   <footer class="site-footer">
     <div class="wrap footer-grid">
-      <div>
-        <p class="footer-brand">{{ site.title }}</p>
+      <div class="footer-brand">
+        {% if site.logo %}<img src="{{ site.logo }}" alt="" width="64" height="64">{% endif %}
+        <p class="footer-name">{{ site.title }}</p>
         <p>{{ site.tagline }}</p>
       </div>
       <div>
-        <p class="footer-head">Contact</p>
-        {% if site.contact.email %}<p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>{% endif %}
-        {% if site.contact.phone %}<p><a href="{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a></p>{% endif %}
+        <p class="eyebrow">Visit</p>
         {% if site.contact.address %}<p>{{ site.contact.address }}</p>{% endif %}
+        {% if site.contact.map_url %}<p><a href="{{ site.contact.map_url }}">Open in maps</a></p>{% endif %}
       </div>
       <div>
-        <p class="footer-head">Follow</p>
+        <p class="eyebrow">Contact</p>
+        {% if site.contact.email %}<p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>{% endif %}
+        {% if site.contact.phone %}<p><a href="{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a></p>{% endif %}
+        {% if site.contact.whatsapp %}<p><a href="{{ site.contact.whatsapp | waHref }}">WhatsApp</a></p>{% endif %}
+      </div>
+      <div>
+        <p class="eyebrow">Follow</p>
         {% if site.social.instagram %}<p><a href="{{ site.social.instagram }}">Instagram</a></p>{% endif %}
         {% if site.social.facebook %}<p><a href="{{ site.social.facebook }}">Facebook</a></p>{% endif %}
         {% if site.social.youtube %}<p><a href="{{ site.social.youtube }}">YouTube</a></p>{% endif %}
-        <p><a href="/feed.xml">Blog feed</a></p>
+        <p><a href="/blog/">Journal</a></p>
       </div>
     </div>
-    <p class="wrap copyright">© {{ "" | year }} {{ site.title }}</p>
+    <div class="wrap footer-base"><span>© {{ "" | year }} {{ site.title }}</span><span>Gorubathan, Kalimpong</span></div>
   </footer>
   <script>
-    const b = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
-    b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+    {
+      const b = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+      b.addEventListener('click', () => { const o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); document.body.classList.toggle('menu-open', o); });
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach((el) => { el.classList.add('pre'); io.observe(el); });
+      }
+    }
   </script>
 </body>
 </html>

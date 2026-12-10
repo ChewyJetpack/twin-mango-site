@@ -1,3 +1,7 @@
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: false, linkify: true, typographer: true });
+
 export default function (eleventyConfig) {
   // The CMS admin lives at the repo root (admin/) so Decap Turbo's default
   // config path "admin/config.yml" works. Copy it to /admin/ on the site.
@@ -31,6 +35,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("excerpt", (content = "") => {
     const text = content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     return text.length > 180 ? text.slice(0, 180).replace(/\s\S*$/, "") + "…" : text;
+  });
+
+  // Render a Markdown string from a CMS field.
+  eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
+
+  // Serve Wix-hosted photos at a sensible size and compression.
+  // Local uploads pass through unchanged.
+  eleventyConfig.addFilter("img", (url, w = 2000) => {
+    if (!url) return "";
+    const m = String(url).match(/^https:\/\/static\.wixstatic\.com\/media\/([^/]+)$/);
+    return m ? `${url}/v1/fit/w_${w},h_${w},q_80/${m[1]}` : url;
   });
 
   return {
